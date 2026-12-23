@@ -1,0 +1,703 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		48F371251B60C8E4115774D5 /* BlackoutWidget.appex in Embed Foundation Extensions */ = {
+			isa = PBXBuildFile;
+			fileRef = 3D7C66951BB521DE2F014BFD /* BlackoutWidget.appex */;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9FCD665CFB87FEFF657AAE33 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4089A8E453BE84EECAFD0DAF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D5DF086C13D291F5891A9DFA /* Blackout */;
+			remoteInfo = Blackout;
+		};
+		C73A82EC017B7AC62208420C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4089A8E453BE84EECAFD0DAF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 52EC64E3E29BBA5A52597BB5 /* BlackoutWidget */;
+			remoteInfo = BlackoutWidget;
+		};
+		CE5E6F488F1C00F55C41D631 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4089A8E453BE84EECAFD0DAF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D5DF086C13D291F5891A9DFA /* Blackout */;
+			remoteInfo = Blackout;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		22D08D4963FB746B94CC88D1 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				48F371251B60C8E4115774D5 /* BlackoutWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		11CB2802B87C567087485F35 /* Blackout.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = Blackout.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		2CDB3A21EAEDAF162EF3583A /* BlackoutWidget-Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = "BlackoutWidget-Info.plist";
+			sourceTree = "<group>";
+		};
+		3D7C66951BB521DE2F014BFD /* BlackoutWidget.appex */ = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = BlackoutWidget.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		8D9850E1BBE46634D64BDC81 /* BlackoutWidget.entitlements */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = BlackoutWidget.entitlements;
+			sourceTree = "<group>";
+		};
+		9D52BF7C5D3AB0F289B29B71 /* Blackout-Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = "Blackout-Info.plist";
+			sourceTree = "<group>";
+		};
+		B271E93FD9B39FA067379B97 /* Blackout.entitlements */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = Blackout.entitlements;
+			sourceTree = "<group>";
+		};
+		BB167DFA6990F31938C9BF1C /* BlackoutUITests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = BlackoutUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		DD7D20598DB199A5AA334C70 /* BlackoutTests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = BlackoutTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		263581DEF3253D9565906575 /* BlackoutUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = BlackoutUITests;
+			sourceTree = "<group>";
+		};
+		6C911F2C771A0DBE19DDF7DC /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		789851082F8DAE7E6EEA468A /* BlackoutTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = BlackoutTests;
+			sourceTree = "<group>";
+		};
+		B19AE171FDB3DAFAB03C70F1 /* BlackoutWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = BlackoutWidget;
+			sourceTree = "<group>";
+		};
+		FE9B68CCA8F7D5D5E8B61EFE /* Blackout */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Blackout;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		150DA2EC142865A44DDA39E2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4B0E377935992D82A2970CCA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB0F43FAB5D77AF2618A4B60 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F8110D8B5A3D81BE64772A46 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1E5B88D211B588C926B13F6B /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				FE9B68CCA8F7D5D5E8B61EFE /* Blackout */,
+				6C911F2C771A0DBE19DDF7DC /* Shared */,
+				B19AE171FDB3DAFAB03C70F1 /* BlackoutWidget */,
+				789851082F8DAE7E6EEA468A /* BlackoutTests */,
+				263581DEF3253D9565906575 /* BlackoutUITests */,
+				CB2E87B26185F626E720C58A /* Config */,
+				B0763F7B93E5B3EDB0647A83 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B0763F7B93E5B3EDB0647A83 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				11CB2802B87C567087485F35 /* Blackout.app */,
+				3D7C66951BB521DE2F014BFD /* BlackoutWidget.appex */,
+				DD7D20598DB199A5AA334C70 /* BlackoutTests.xctest */,
+				BB167DFA6990F31938C9BF1C /* BlackoutUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CB2E87B26185F626E720C58A /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				9D52BF7C5D3AB0F289B29B71 /* Blackout-Info.plist */,
+				B271E93FD9B39FA067379B97 /* Blackout.entitlements */,
+				2CDB3A21EAEDAF162EF3583A /* BlackoutWidget-Info.plist */,
+				8D9850E1BBE46634D64BDC81 /* BlackoutWidget.entitlements */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		15AA3E2FB903171110014244 /* BlackoutUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 19877128281BAC9ABD7FF069 /* Build configuration list for PBXNativeTarget "BlackoutUITests" */;
+			buildPhases = (
+				D6823DCDBE99CCF240BAAF6D /* Sources */,
+				CB0F43FAB5D77AF2618A4B60 /* Frameworks */,
+				0E992FF20A0524436FEB8DE9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9C05CC9BB64EFBDECCF3D585 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				263581DEF3253D9565906575 /* BlackoutUITests */,
+			);
+			name = BlackoutUITests;
+			productName = BlackoutUITests;
+			productReference = BB167DFA6990F31938C9BF1C /* BlackoutUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		52EC64E3E29BBA5A52597BB5 /* BlackoutWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A6D5D32658CDD6D8C7B876C3 /* Build configuration list for PBXNativeTarget "BlackoutWidget" */;
+			buildPhases = (
+				04A8288B1C8A9B77D3386924 /* Sources */,
+				150DA2EC142865A44DDA39E2 /* Frameworks */,
+				28A7C960D5F78493213F182A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B19AE171FDB3DAFAB03C70F1 /* BlackoutWidget */,
+				6C911F2C771A0DBE19DDF7DC /* Shared */,
+			);
+			name = BlackoutWidget;
+			productName = BlackoutWidget;
+			productReference = 3D7C66951BB521DE2F014BFD /* BlackoutWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		787A09F9EF050A8D9B9BF920 /* BlackoutTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D68362BBB500A29E94E0B001 /* Build configuration list for PBXNativeTarget "BlackoutTests" */;
+			buildPhases = (
+				DF26FA653FF7DDD2ADF5F3B2 /* Sources */,
+				4B0E377935992D82A2970CCA /* Frameworks */,
+				F47CE168A8EB88CEF31EB255 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7D04E4E1C09F9EEBBDCADB78 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				789851082F8DAE7E6EEA468A /* BlackoutTests */,
+			);
+			name = BlackoutTests;
+			productName = BlackoutTests;
+			productReference = DD7D20598DB199A5AA334C70 /* BlackoutTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		D5DF086C13D291F5891A9DFA /* Blackout */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 40F96BA7B3665A40209E9939 /* Build configuration list for PBXNativeTarget "Blackout" */;
+			buildPhases = (
+				FBD85107D43047451682649B /* Sources */,
+				F8110D8B5A3D81BE64772A46 /* Frameworks */,
+				6BE6933DAB0E30D9A695CF84 /* Resources */,
+				22D08D4963FB746B94CC88D1 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DFB035418EF8940B3284D6F4 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				FE9B68CCA8F7D5D5E8B61EFE /* Blackout */,
+				6C911F2C771A0DBE19DDF7DC /* Shared */,
+			);
+			name = Blackout;
+			productName = Blackout;
+			productReference = 11CB2802B87C567087485F35 /* Blackout.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4089A8E453BE84EECAFD0DAF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					D5DF086C13D291F5891A9DFA = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					52EC64E3E29BBA5A52597BB5 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					787A09F9EF050A8D9B9BF920 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = D5DF086C13D291F5891A9DFA /* Blackout */;
+					};
+					15AA3E2FB903171110014244 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = D5DF086C13D291F5891A9DFA /* Blackout */;
+					};
+				};
+			};
+			buildConfigurationList = 316DC5CFD6A8792308EB8AD1 /* Build configuration list for PBXProject "Blackout" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 1E5B88D211B588C926B13F6B /* Main */;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B0763F7B93E5B3EDB0647A83 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D5DF086C13D291F5891A9DFA /* Blackout */,
+				52EC64E3E29BBA5A52597BB5 /* BlackoutWidget */,
+				787A09F9EF050A8D9B9BF920 /* BlackoutTests */,
+				15AA3E2FB903171110014244 /* BlackoutUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0E992FF20A0524436FEB8DE9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		28A7C960D5F78493213F182A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6BE6933DAB0E30D9A695CF84 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F47CE168A8EB88CEF31EB255 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		04A8288B1C8A9B77D3386924 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D6823DCDBE99CCF240BAAF6D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DF26FA653FF7DDD2ADF5F3B2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FBD85107D43047451682649B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7D04E4E1C09F9EEBBDCADB78 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D5DF086C13D291F5891A9DFA /* Blackout */;
+			targetProxy = 9FCD665CFB87FEFF657AAE33 /* PBXContainerItemProxy */;
+		};
+		9C05CC9BB64EFBDECCF3D585 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D5DF086C13D291F5891A9DFA /* Blackout */;
+			targetProxy = CE5E6F488F1C00F55C41D631 /* PBXContainerItemProxy */;
+		};
+		DFB035418EF8940B3284D6F4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 52EC64E3E29BBA5A52597BB5 /* BlackoutWidget */;
+			targetProxy = C73A82EC017B7AC62208420C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0DD8F7482405D098A066FA3B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BLACKOUT_BUNDLE_ID).uitests";
+				TEST_TARGET_NAME = Blackout;
+			};
+			name = Release;
+		};
+		1028F56B7EB91FDCE3797DB6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/BlackoutWidget.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/BlackoutWidget-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BLACKOUT_BUNDLE_ID).widget";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		36E96A7498C67E6A112CCD9A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				BLACKOUT_BUNDLE_ID = app.blackout.studio;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		59C993F5DAF7FB257A55955C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				BLACKOUT_BUNDLE_ID = app.blackout.studio;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		784AB394D3CBC8AD29D2FB75 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BLACKOUT_BUNDLE_ID).tests";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Blackout.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Blackout";
+			};
+			name = Release;
+		};
+		88FE9B5B3C08F1B168B0A659 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Blackout.entitlements;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/Blackout-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BLACKOUT_BUNDLE_ID)";
+			};
+			name = Release;
+		};
+		8BF5E3873C4D5AD7451EFA67 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BLACKOUT_BUNDLE_ID).uitests";
+				TEST_TARGET_NAME = Blackout;
+			};
+			name = Debug;
+		};
+		B3044F6CA168ED75D5E931AA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/BlackoutWidget.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/BlackoutWidget-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BLACKOUT_BUNDLE_ID).widget";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		CC4A838585CB93C6CE7AA3E7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/Blackout.entitlements;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/Blackout-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BLACKOUT_BUNDLE_ID)";
+			};
+			name = Debug;
+		};
+		DC6B913280FFACAF42065A1E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BLACKOUT_BUNDLE_ID).tests";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Blackout.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Blackout";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		19877128281BAC9ABD7FF069 /* Build configuration list for PBXNativeTarget "BlackoutUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8BF5E3873C4D5AD7451EFA67 /* Debug */,
+				0DD8F7482405D098A066FA3B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		316DC5CFD6A8792308EB8AD1 /* Build configuration list for PBXProject "Blackout" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				36E96A7498C67E6A112CCD9A /* Debug */,
+				59C993F5DAF7FB257A55955C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		40F96BA7B3665A40209E9939 /* Build configuration list for PBXNativeTarget "Blackout" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CC4A838585CB93C6CE7AA3E7 /* Debug */,
+				88FE9B5B3C08F1B168B0A659 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A6D5D32658CDD6D8C7B876C3 /* Build configuration list for PBXNativeTarget "BlackoutWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1028F56B7EB91FDCE3797DB6 /* Debug */,
+				B3044F6CA168ED75D5E931AA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D68362BBB500A29E94E0B001 /* Build configuration list for PBXNativeTarget "BlackoutTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DC6B913280FFACAF42065A1E /* Debug */,
+				784AB394D3CBC8AD29D2FB75 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4089A8E453BE84EECAFD0DAF /* Project object */;
+}

@@ -1,0 +1,27 @@
+# Xcode
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcresult
+*.ipa
+*.dSYM.zip
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Signing and secrets
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+.env
+Local.xcconfig
+
+# macOS and Windows
+.DS_Store
+Thumbs.db
+
+# Local tooling
+.claude/
