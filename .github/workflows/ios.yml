@@ -1,0 +1,127 @@
+name: iOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Show Xcode and simulators
+        run: |
+          python3 .github/scripts/ci.py selftest
+          xcodebuild -version
+          xcrun simctl list devices available
+
+      - name: Pick simulators
+        id: sim
+        run: python3 .github/scripts/ci.py pick
+
+      # Ad hoc signing needs no team and keeps the app group entitlement working on the simulator.
+      - name: Build for testing
+        id: build
+        run: >
+          bash .github/scripts/xcb.sh build build-for-testing
+          -destination "id=${{ steps.sim.outputs.main }}"
+          CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
+
+      - name: Build Release for devices, unsigned
+        run: >
+          bash .github/scripts/xcb.sh release build
+          -configuration Release -destination "generic/platform=iOS"
+          CODE_SIGNING_ALLOWED=NO
+
+      - name: Boot simulator
+        id: boot
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 8
+        run: xcrun simctl bootstatus "${{ steps.sim.outputs.main }}" -b
+
+      - name: Unit tests
+        if: ${{ !cancelled() && steps.boot.outcome == 'success' }}
+        timeout-minutes: 8
+        run: >
+          bash .github/scripts/xcb.sh unit test-without-building
+          -destination "id=${{ steps.sim.outputs.main }}"
+          -only-testing:BlackoutTests -parallel-testing-enabled NO
+          -collect-test-diagnostics never
+          -resultBundlePath out/results/unit.xcresult
+
+      - name: UI tests
+        if: ${{ !cancelled() && steps.boot.outcome == 'success' }}
+        timeout-minutes: 15
+        run: >
+          bash .github/scripts/xcb.sh ui test-without-building
+          -destination "id=${{ steps.sim.outputs.main }}"
+          -only-testing:BlackoutUITests -parallel-testing-enabled NO
+          -test-timeouts-enabled YES -maximum-test-execution-time-allowance 360
+          -collect-test-diagnostics never
+          -resultBundlePath out/results/ui.xcresult
+
+      - name: Screenshot tour on a small iPhone
+        if: ${{ !cancelled() && steps.boot.outcome == 'success' && steps.sim.outputs.small != '' }}
+        timeout-minutes: 12
+        run: |
+          xcrun simctl shutdown "${{ steps.sim.outputs.main }}" || true
+          xcrun simctl bootstatus "${{ steps.sim.outputs.small }}" -b
+          bash .github/scripts/xcb.sh ui-small test-without-building \
+            -destination "id=${{ steps.sim.outputs.small }}" \
+            -only-testing:BlackoutUITests/ScreenshotTourTests -parallel-testing-enabled NO \
+            -test-timeouts-enabled YES -maximum-test-execution-time-allowance 360 \
+            -collect-test-diagnostics never \
+            -resultBundlePath out/results/ui-small.xcresult
+
+      - name: Export screenshots
+        if: always()
+        run: |
+          for name in ui ui-small; do
+            [ -d "out/results/$name.xcresult" ] || continue
+            mkdir -p "out/screenshots/$name"
+            xcrun xcresulttool export attachments \
+              --path "out/results/$name.xcresult" --output-path "out/screenshots/$name"
+            python3 .github/scripts/ci.py rename "out/screenshots/$name"
+          done
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: out/screenshots
+          if-no-files-found: ignore
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs
+          path: out/logs
+          if-no-files-found: ignore
+
+      - name: Upload result bundles
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: xcresult
+          path: out/results
+          if-no-files-found: ignore
