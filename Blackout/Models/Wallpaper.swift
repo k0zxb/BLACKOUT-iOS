@@ -31,11 +31,11 @@ struct WallpaperCollection: Codable, Identifiable, Hashable {
 
 extension Wallpaper {
     static let bundled: [Wallpaper] = [
-        .init(id: "wp_void", name: "Void", category: .oled),
         .init(id: "wp_horizon", name: "Horizon", category: .oled),
         .init(id: "wp_filament", name: "Filament", category: .oled),
         .init(id: "wp_signal", name: "Signal", category: .oled),
         .init(id: "wp_edge", name: "Edge", category: .oled),
+        .init(id: "wp_void", name: "Void", category: .oled),
         .init(id: "wp_monolith", name: "Monolith", category: .minimal),
         .init(id: "wp_aperture", name: "Aperture", category: .minimal),
         .init(id: "wp_halfmoon", name: "Half Moon", category: .minimal),

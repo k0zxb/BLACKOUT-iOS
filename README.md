@@ -18,7 +18,15 @@ BLACKOUT is a native SwiftUI customization app built around true OLED black. Eve
 - **Device**: battery level and state, storage, model, iOS version, Low Power Mode and screen. A value iOS doesn't report is shown as unavailable, never estimated.
 - **Settings**: accent, card surface, grid columns, launch tab, haptics, animations, privacy details, reset and erase.
 
-<!-- SCREENSHOTS -->
+## Screenshots
+
+| Home | Wallpaper preview | Icon pack |
+| --- | --- | --- |
+| ![Home screen](docs/screenshots/home.png) | ![Wallpaper preview screen](docs/screenshots/wallpaper-detail.png) | ![Icon pack screen](docs/screenshots/icon-pack.png) |
+
+| Widget studio | Theme | Device |
+| --- | --- | --- |
+| ![Widget studio screen](docs/screenshots/widgets.png) | ![Theme screen](docs/screenshots/theme-detail.png) | ![Device screen](docs/screenshots/device.png) |
 
 ## Technology
 
@@ -60,7 +68,13 @@ GitHub Actions builds the app for the simulator and for devices, then runs the u
 | `BlackoutTests`, `BlackoutUITests` | Tests |
 | `tools/make_wallpapers.py` | Generates the bundled wallpapers |
 
-<!-- STATUS -->
+## Status
+
+Beta. The app builds with Xcode, and the unit tests, the main user journey and a tour of every main screen pass on iPhone 16 and iPhone SE simulators running iOS 18.
+
+Not yet checked on a physical iPhone: haptics, saving to Photos, battery readings, widgets on the Home Screen and Lock Screen, and installing icons through Shortcuts.
+
+Test builds are on the [Releases](../../releases) page as an IPA for sideloading. After a sideloading tool re-signs the app, widgets may show their default design instead of your custom one, depending on the tool.
 
 ## What iOS doesn't allow
 

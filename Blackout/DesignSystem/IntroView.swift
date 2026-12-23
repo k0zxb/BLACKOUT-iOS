@@ -43,7 +43,7 @@ private struct IntroContent: View {
                 .padding(.top, 16)
                 .appear(2)
             Spacer(minLength: BK.section)
-            IntroRow(title: "Wallpapers", detail: "Save one to Photos, then set it in iOS Settings.").appear(3)
+            IntroRow(title: "Wallpapers", detail: "Save one to Photos, then set it from there.").appear(3)
             IntroRow(title: "Icons", detail: "Style a set and add it yourself. The original icons stay.").appear(4)
             IntroRow(title: "Widgets", detail: "Design them here, then place them on your Home Screen.").appear(5)
         }
