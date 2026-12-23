@@ -18,110 +18,98 @@ defaults:
     shell: bash
 
 jobs:
-  test:
-    name: Build and test
+  release:
+    name: Release build for devices
     runs-on: macos-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build Release, unsigned
+        run: >
+          bash .github/scripts/xcb.sh release build
+          -configuration Release -destination "generic/platform=iOS"
+          CODE_SIGNING_ALLOWED=NO
+      - name: Package IPA for sideloading
+        run: bash .github/scripts/ipa.sh
+      - name: Upload IPA
+        uses: actions/upload-artifact@v7
+        with:
+          name: BLACKOUT-ipa
+          path: out/ipa/BLACKOUT.ipa
+      - name: Upload log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: log-release
+          path: out/logs
+          if-no-files-found: ignore
+
+  # Independent suites on their own machines, so a run takes as long as the slowest one.
+  test:
+    name: Test (${{ matrix.suite }})
+    runs-on: macos-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { suite: unit, sim: main, only: BlackoutTests }
+          - { suite: journey, sim: main, only: BlackoutUITests/PrimaryJourneyTests }
+          - { suite: screenshots, sim: main, only: BlackoutUITests/ScreenshotTourTests }
+          - { suite: screenshots-small, sim: small, only: BlackoutUITests/ScreenshotTourTests }
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - name: Show Xcode and simulators
+      - name: Pick a simulator
+        id: sim
         run: |
           python3 .github/scripts/ci.py selftest
           xcodebuild -version
-          xcrun simctl list devices available
+          python3 .github/scripts/ci.py pick
 
-      - name: Pick simulators
-        id: sim
-        run: python3 .github/scripts/ci.py pick
+      # Booting takes minutes and doesn't need the build, so it runs alongside it.
+      - name: Start booting the simulator
+        run: xcrun simctl boot "${{ steps.sim.outputs[matrix.sim] || steps.sim.outputs.main }}"
 
       # Ad hoc signing needs no team and keeps the app group entitlement working on the simulator.
       - name: Build for testing
-        id: build
         run: >
           bash .github/scripts/xcb.sh build build-for-testing
-          -destination "id=${{ steps.sim.outputs.main }}"
+          -destination "id=${{ steps.sim.outputs[matrix.sim] || steps.sim.outputs.main }}"
           CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
 
-      - name: Build Release for devices, unsigned
-        run: >
-          bash .github/scripts/xcb.sh release build
-          -configuration Release -destination "generic/platform=iOS"
-          CODE_SIGNING_ALLOWED=NO
-
-      - name: Boot simulator
-        id: boot
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+      - name: Wait for the simulator
         timeout-minutes: 8
-        run: xcrun simctl bootstatus "${{ steps.sim.outputs.main }}" -b
+        run: xcrun simctl bootstatus "${{ steps.sim.outputs[matrix.sim] || steps.sim.outputs.main }}" -b
 
-      - name: Unit tests
-        if: ${{ !cancelled() && steps.boot.outcome == 'success' }}
-        timeout-minutes: 8
+      - name: Run tests
         run: >
-          bash .github/scripts/xcb.sh unit test-without-building
-          -destination "id=${{ steps.sim.outputs.main }}"
-          -only-testing:BlackoutTests -parallel-testing-enabled NO
-          -collect-test-diagnostics never
-          -resultBundlePath out/results/unit.xcresult
-
-      - name: UI tests
-        if: ${{ !cancelled() && steps.boot.outcome == 'success' }}
-        timeout-minutes: 15
-        run: >
-          bash .github/scripts/xcb.sh ui test-without-building
-          -destination "id=${{ steps.sim.outputs.main }}"
-          -only-testing:BlackoutUITests -parallel-testing-enabled NO
+          bash .github/scripts/xcb.sh ${{ matrix.suite }} test-without-building
+          -destination "id=${{ steps.sim.outputs[matrix.sim] || steps.sim.outputs.main }}"
+          -only-testing:${{ matrix.only }} -parallel-testing-enabled NO
           -test-timeouts-enabled YES -maximum-test-execution-time-allowance 360
           -collect-test-diagnostics never
-          -resultBundlePath out/results/ui.xcresult
-
-      - name: Screenshot tour on a small iPhone
-        if: ${{ !cancelled() && steps.boot.outcome == 'success' && steps.sim.outputs.small != '' }}
-        timeout-minutes: 12
-        run: |
-          xcrun simctl shutdown "${{ steps.sim.outputs.main }}" || true
-          xcrun simctl bootstatus "${{ steps.sim.outputs.small }}" -b
-          bash .github/scripts/xcb.sh ui-small test-without-building \
-            -destination "id=${{ steps.sim.outputs.small }}" \
-            -only-testing:BlackoutUITests/ScreenshotTourTests -parallel-testing-enabled NO \
-            -test-timeouts-enabled YES -maximum-test-execution-time-allowance 360 \
-            -collect-test-diagnostics never \
-            -resultBundlePath out/results/ui-small.xcresult
+          -resultBundlePath out/results/${{ matrix.suite }}.xcresult
 
       - name: Export screenshots
         if: always()
         run: |
-          for name in ui ui-small; do
-            [ -d "out/results/$name.xcresult" ] || continue
-            mkdir -p "out/screenshots/$name"
-            xcrun xcresulttool export attachments \
-              --path "out/results/$name.xcresult" --output-path "out/screenshots/$name"
-            python3 .github/scripts/ci.py rename "out/screenshots/$name"
-          done
+          [ -d "out/results/${{ matrix.suite }}.xcresult" ] || exit 0
+          mkdir -p out/screenshots
+          xcrun xcresulttool export attachments \
+            --path "out/results/${{ matrix.suite }}.xcresult" --output-path out/screenshots
+          python3 .github/scripts/ci.py rename out/screenshots
 
-      - name: Upload screenshots
+      - name: Upload screenshots and logs
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: screenshots
-          path: out/screenshots
-          if-no-files-found: ignore
-
-      - name: Upload logs
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: logs
-          path: out/logs
-          if-no-files-found: ignore
-
-      - name: Upload result bundles
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: xcresult
-          path: out/results
+          name: ${{ matrix.suite }}
+          path: |
+            out/screenshots
+            out/logs
           if-no-files-found: ignore
